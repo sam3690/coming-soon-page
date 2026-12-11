@@ -18,10 +18,10 @@
     .hero{height:100svh;min-height:620px;position:relative;overflow:hidden;isolation:isolate;background:var(--carbon);display:flex;flex-direction:column;justify-content:space-between;padding:30px 4.5vw 28px}
     .hero:before{content:"";position:absolute;inset:0;z-index:-3;background-image:linear-gradient(rgba(234,231,223,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(234,231,223,.055) 1px,transparent 1px);background-size:8.333vw 8.333vw;opacity:.42;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
     .hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,transparent 0,rgba(17,17,17,.12) 48%,rgba(17,17,17,.76) 100%)}
-    .oxide-ribbon{position:absolute;z-index:-2;left:-18vw;top:47%;width:136vw;height:clamp(112px,18vw,245px);background:var(--oxide);opacity:.58;filter:brightness(.82) saturate(.88);transform:translate3d(0,-50%,0) rotate(-8deg);will-change:transform;animation:oxide-drift 18s ease-in-out infinite alternate;box-shadow:0 28px 100px rgba(0,0,0,.25)}
+    .oxide-ribbon{position:absolute;z-index:-2;left:-18vw;top:47%;width:136vw;height:clamp(112px,18vw,245px);background:var(--oxide);opacity:.58;filter:brightness(.82) saturate(.88);transform:translate3d(0,-50%,0) rotate(-8deg);box-shadow:0 28px 100px rgba(0,0,0,.25)}
     .oxide-ribbon:before,.oxide-ribbon:after{content:"";position:absolute;inset:12px 0;border-top:1px solid rgba(234,231,223,.18);border-bottom:1px solid rgba(17,17,17,.18)}
     .oxide-ribbon:after{inset:50% 0 auto;height:1px;border:0;background:rgba(234,231,223,.12)}
-    .ribbon-type{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;font:clamp(35px,6vw,82px)/1 var(--display);letter-spacing:.015em;color:rgba(234,231,223,.14);mix-blend-mode:screen}
+    .ribbon-type{position:absolute;top:0;bottom:0;left:0;display:flex;width:max-content;align-items:center;gap:7vw;padding:0 3.5vw;white-space:nowrap;font:clamp(35px,6vw,82px)/1 var(--display);letter-spacing:.015em;color:rgba(234,231,223,.14);mix-blend-mode:screen;will-change:transform;animation:ribbon-marquee 26s linear infinite}
     .topbar,.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:2}
     .brand-mark{display:flex;align-items:center;text-decoration:none;color:var(--chalk);font:clamp(27px,3.3vw,43px)/.8 var(--display);letter-spacing:-.035em}
     .brand-mark sup{font:9px var(--mono);align-self:flex-start;margin-left:4px}
@@ -41,7 +41,8 @@
     .hero-foot .foot-center{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
     .scroll-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:rgba(234,231,223,.1);z-index:5}
     .scroll-progress span{display:block;height:100%;width:100%;background:var(--oxide);transform:scaleX(0);transform-origin:left}
-    @keyframes oxide-drift{from{transform:translate3d(-5vw,-50%,0) rotate(-8deg)}to{transform:translate3d(5vw,-50%,0) rotate(-8deg)}}\n    @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
+    @keyframes ribbon-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+    @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
     @media(max-width:700px){
       .hero{padding:23px 5vw 22px;min-height:590px}
       .top-meta{font-size:7px}.top-meta.center{display:none}
@@ -55,13 +56,13 @@
       .scroll-cue{font-size:7px;gap:9px}.scroll-cue i{width:32px;height:32px}.scroll-cue i:after{left:11px;top:9px}
       .hero-foot{font-size:7px}.hero-foot .foot-center{display:none}
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.oxide-ribbon{animation:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ribbon-type{animation:none}}
   </style>
 </head>
 <body>
   <main class="scroll-stage" id="stage">
     <section class="hero" aria-label="BRIPP coming soon">
-      <div class="oxide-ribbon" id="ribbon" aria-hidden="true"><div class="ribbon-type"><span>BUILT DIFFERENT</span><span>BRIPP®</span><span>BUILT DIFFERENT</span><span>BRIPP®</span></div></div>
+      <div class="oxide-ribbon" id="ribbon" aria-hidden="true"><div class="ribbon-type"><span>BUILT DIFFERENT</span><span>BRIPP®</span><span>BUILT DIFFERENT</span><span>BRIPP®</span><span>BUILT DIFFERENT</span><span>BRIPP®</span><span>BUILT DIFFERENT</span><span>BRIPP®</span></div></div>
       <header class="topbar">
         <a class="brand-mark" href="#" aria-label="BRIPP">BRIPP<sup>®</sup></a>
         <span class="top-meta center">INDEPENDENT LABEL / KARACHI</span>
