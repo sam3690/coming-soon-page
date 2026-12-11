@@ -18,7 +18,7 @@
     .hero{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:var(--carbon);display:flex;flex-direction:column;justify-content:space-between;padding:30px 4.5vw 28px}
     .hero:before{content:"";position:absolute;inset:0;z-index:-3;background-image:linear-gradient(rgba(234,231,223,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(234,231,223,.055) 1px,transparent 1px);background-size:8.333vw 8.333vw;opacity:.42;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
     .hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,transparent 0,rgba(17,17,17,.12) 48%,rgba(17,17,17,.76) 100%)}
-    .oxide-ribbon{position:absolute;z-index:-2;left:-18vw;top:47%;width:136vw;height:clamp(112px,18vw,245px);background:var(--oxide);opacity:.76;transform:translate3d(var(--ribbon-x,0px),-50%,0) rotate(-8deg);will-change:transform;box-shadow:0 28px 100px rgba(0,0,0,.25)}
+    .oxide-ribbon{position:absolute;z-index:-2;left:-18vw;top:47%;width:136vw;height:clamp(112px,18vw,245px);background:var(--oxide);opacity:.58;filter:brightness(.82) saturate(.88);transform:translate3d(var(--ribbon-x,0px),-50%,0) rotate(-8deg);will-change:transform;box-shadow:0 28px 100px rgba(0,0,0,.25)}
     .oxide-ribbon:before,.oxide-ribbon:after{content:"";position:absolute;inset:12px 0;border-top:1px solid rgba(234,231,223,.18);border-bottom:1px solid rgba(17,17,17,.18)}
     .oxide-ribbon:after{inset:50% 0 auto;height:1px;border:0;background:rgba(234,231,223,.12)}
     .ribbon-type{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;font:clamp(35px,6vw,82px)/1 var(--display);letter-spacing:.015em;color:rgba(234,231,223,.14);mix-blend-mode:screen}
@@ -29,7 +29,7 @@
     .top-meta.center{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
     .hero-main{position:relative;z-index:2;width:min(1200px,100%);margin:0 auto;transform:translateY(-1.5vh)}
     .eyebrow-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px;font:9px var(--mono);letter-spacing:.14em;color:#c1bdb4}
-    .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--oxide);box-shadow:0 0 0 4px rgba(113,58,54,.22);margin-right:9px;animation:pulse 2.2s infinite}
+    .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--oxide);box-shadow:0 0 0 4px rgba(113,58,54,.18);margin-right:9px}
     h1{margin:0;display:flex;flex-direction:column;font:normal clamp(104px,20.8vw,292px)/.72 var(--display);letter-spacing:-.055em;text-transform:uppercase}
     h1 span:last-child{align-self:flex-end;color:transparent;-webkit-text-stroke:1px var(--chalk);padding-right:2vw}
     .subline{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-top:clamp(45px,8vh,88px)}
@@ -41,7 +41,6 @@
     .hero-foot .foot-center{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
     .scroll-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:rgba(234,231,223,.1);z-index:5}
     .scroll-progress span{display:block;height:100%;width:100%;background:var(--oxide);transform:scaleX(0);transform-origin:left}
-    @keyframes pulse{50%{opacity:.42;box-shadow:0 0 0 7px rgba(113,58,54,.08)}}
     @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
     @media(max-width:700px){
       .hero{padding:23px 5vw 22px;min-height:590px}
@@ -56,7 +55,7 @@
       .scroll-cue{font-size:7px;gap:9px}.scroll-cue i{width:32px;height:32px}.scroll-cue i:after{left:11px;top:9px}
       .hero-foot{font-size:7px}.hero-foot .foot-center{display:none}
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live-dot,.scroll-cue i:after{animation:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue i:after{animation:none}}
   </style>
 </head>
 <body>
@@ -73,7 +72,7 @@
         <h1><span>COMING</span><span>SOON</span></h1>
         <div class="subline">
           <p>WE'RE BUILDING SOMETHING<br>WORTH THE WAIT.</p>
-          <a class="scroll-cue" href="#stage" aria-label="Scroll to move the background ribbon"><span>SCROLL TO MOVE</span><i></i></a>
+          <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO MOVE</span><i></i></div>
         </div>
       </div>
       <footer class="hero-foot"><span>BRIPP® / EST. 2026</span><span class="foot-center">24° 51' N&nbsp; / &nbsp;67° 00' E</span><span>BUILT DIFFERENT.</span></footer>
