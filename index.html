@@ -14,11 +14,11 @@
     *{box-sizing:border-box}
     html{background:var(--carbon);scroll-behavior:smooth}
     body{margin:0;background:var(--carbon);color:var(--chalk);font-family:var(--body);overflow-x:hidden}
-    .scroll-stage{height:190svh;position:relative}
-    .hero{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:var(--carbon);display:flex;flex-direction:column;justify-content:space-between;padding:30px 4.5vw 28px}
+    .scroll-stage{height:100svh;position:relative}
+    .hero{height:100svh;min-height:620px;position:relative;overflow:hidden;isolation:isolate;background:var(--carbon);display:flex;flex-direction:column;justify-content:space-between;padding:30px 4.5vw 28px}
     .hero:before{content:"";position:absolute;inset:0;z-index:-3;background-image:linear-gradient(rgba(234,231,223,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(234,231,223,.055) 1px,transparent 1px);background-size:8.333vw 8.333vw;opacity:.42;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
     .hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,transparent 0,rgba(17,17,17,.12) 48%,rgba(17,17,17,.76) 100%)}
-    .oxide-ribbon{position:absolute;z-index:-2;left:-18vw;top:47%;width:136vw;height:clamp(112px,18vw,245px);background:var(--oxide);opacity:.58;filter:brightness(.82) saturate(.88);transform:translate3d(var(--ribbon-x,0px),-50%,0) rotate(-8deg);will-change:transform;box-shadow:0 28px 100px rgba(0,0,0,.25)}
+    .oxide-ribbon{position:absolute;z-index:-2;left:-18vw;top:47%;width:136vw;height:clamp(112px,18vw,245px);background:var(--oxide);opacity:.58;filter:brightness(.82) saturate(.88);transform:translate3d(0,-50%,0) rotate(-8deg);will-change:transform;animation:oxide-drift 18s ease-in-out infinite alternate;box-shadow:0 28px 100px rgba(0,0,0,.25)}
     .oxide-ribbon:before,.oxide-ribbon:after{content:"";position:absolute;inset:12px 0;border-top:1px solid rgba(234,231,223,.18);border-bottom:1px solid rgba(17,17,17,.18)}
     .oxide-ribbon:after{inset:50% 0 auto;height:1px;border:0;background:rgba(234,231,223,.12)}
     .ribbon-type{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;font:clamp(35px,6vw,82px)/1 var(--display);letter-spacing:.015em;color:rgba(234,231,223,.14);mix-blend-mode:screen}
@@ -41,7 +41,7 @@
     .hero-foot .foot-center{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
     .scroll-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:rgba(234,231,223,.1);z-index:5}
     .scroll-progress span{display:block;height:100%;width:100%;background:var(--oxide);transform:scaleX(0);transform-origin:left}
-    @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
+    @keyframes oxide-drift{from{transform:translate3d(-5vw,-50%,0) rotate(-8deg)}to{transform:translate3d(5vw,-50%,0) rotate(-8deg)}}\n    @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
     @media(max-width:700px){
       .hero{padding:23px 5vw 22px;min-height:590px}
       .top-meta{font-size:7px}.top-meta.center{display:none}
@@ -55,7 +55,7 @@
       .scroll-cue{font-size:7px;gap:9px}.scroll-cue i{width:32px;height:32px}.scroll-cue i:after{left:11px;top:9px}
       .hero-foot{font-size:7px}.hero-foot .foot-center{display:none}
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue i:after{animation:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.oxide-ribbon{animation:none}}
   </style>
 </head>
 <body>
@@ -72,33 +72,12 @@
         <h1><span>COMING</span><span>SOON</span></h1>
         <div class="subline">
           <p>WE'RE BUILDING SOMETHING<br>WORTH THE WAIT.</p>
-          <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO MOVE</span><i></i></div>
+          <div class="scroll-cue" aria-hidden="true"><span>STAY TUNED</span></div>
         </div>
       </div>
       <footer class="hero-foot"><span>BRIPP® / EST. 2026</span><span class="foot-center">24° 51' N&nbsp; / &nbsp;67° 00' E</span><span>BUILT DIFFERENT.</span></footer>
-      <div class="scroll-progress"><span id="progress"></span></div>
+      
     </section>
   </main>
-  <script>
-    (() => {
-      const stage = document.getElementById("stage");
-      const ribbon = document.getElementById("ribbon");
-      const progress = document.getElementById("progress");
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let frame = 0;
-      const update = () => {
-        frame = 0;
-        const distance = stage.offsetHeight - window.innerHeight;
-        const rect = stage.getBoundingClientRect();
-        const amount = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
-        if (!reduce) ribbon.style.setProperty("--ribbon-x", (amount * 25 - 12.5) + "vw");
-        progress.style.transform = "scaleX(" + amount + ")";
-      };
-      const requestUpdate = () => { if (!frame) frame = requestAnimationFrame(update); };
-      window.addEventListener("scroll", requestUpdate, {passive:true});
-      window.addEventListener("resize", requestUpdate);
-      update();
-    })();
-  </script>
 </body>
 </html>
