@@ -44,17 +44,47 @@
     @keyframes ribbon-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
     @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
     @media(max-width:700px){
-      .hero{padding:23px 5vw 22px;min-height:590px}
+      .hero{height:100svh;min-height:560px;padding:calc(20px + env(safe-area-inset-top)) 5vw calc(18px + env(safe-area-inset-bottom))}
+      .topbar,.hero-foot{gap:10px}
       .top-meta{font-size:7px}.top-meta.center{display:none}
-      .brand-mark{font-size:34px}
+      .brand-mark{font-size:32px}
       .hero:before{background-size:16.66vw 16.66vw}
-      .oxide-ribbon{top:46%;height:125px;width:170vw;left:-35vw}
-      .eyebrow-row{font-size:7px;margin-bottom:27px}
-      h1{font-size:clamp(88px,21vw,154px)}
-      .subline{margin-top:68px;align-items:flex-start}
-      .subline p{font-size:8px}
-      .scroll-cue{font-size:7px;gap:9px}.scroll-cue i{width:32px;height:32px}.scroll-cue i:after{left:11px;top:9px}
-      .hero-foot{font-size:7px}.hero-foot .foot-center{display:none}
+      .oxide-ribbon{top:46%;height:clamp(94px,28vw,132px);width:180vw;left:-40vw}
+      .ribbon-type{font-size:clamp(27px,8vw,48px);gap:8vw;padding:0 5vw}
+      .hero-main{width:100%;transform:translateY(-1vh)}
+      .eyebrow-row{font-size:clamp(6px,1.8vw,8px);letter-spacing:.09em;margin-bottom:clamp(24px,6vh,42px);gap:8px}
+      h1{font-size:clamp(62px,19.4vw,142px);line-height:.78;letter-spacing:-.045em}
+      h1 span{white-space:nowrap}
+      h1 span:last-child{padding-right:1vw}
+      .subline{margin-top:clamp(35px,8vh,62px);align-items:flex-end;gap:12px}
+      .subline p{font-size:clamp(7px,2.2vw,9px);line-height:1.7}
+      .scroll-cue{font-size:7px;gap:9px;white-space:nowrap}
+      .hero-foot{font-size:6px;letter-spacing:.08em}.hero-foot .foot-center{display:none}
+    }
+    @media(max-width:380px){
+      .hero{padding-left:4.5vw;padding-right:4.5vw}
+      .top-meta{font-size:6px;letter-spacing:.08em}
+      .brand-mark{font-size:29px}
+      .eyebrow-row{font-size:6px;letter-spacing:.055em}
+      h1{font-size:clamp(58px,18.8vw,72px)}
+      .subline{margin-top:34px}
+      .subline p{font-size:7px}
+      .hero-foot{font-size:5.5px}
+    }
+    @media(max-height:650px) and (max-width:700px){
+      .hero{min-height:100svh;padding-top:14px;padding-bottom:12px}
+      .hero-main{transform:none}
+      .eyebrow-row{margin-bottom:20px}
+      h1{font-size:clamp(58px,16vw,112px)}
+      .subline{margin-top:25px}
+      .oxide-ribbon{top:48%;height:90px}
+    }
+    @media(orientation:landscape) and (max-height:500px){
+      .hero{min-height:500px;height:auto}
+      .hero-main{max-width:760px}
+      h1{font-size:clamp(70px,15vw,110px)}
+      .eyebrow-row{margin-bottom:20px}
+      .subline{margin-top:24px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ribbon-type{animation:none}}
   </style>
